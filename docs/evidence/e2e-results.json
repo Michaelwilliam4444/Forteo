@@ -1,0 +1,511 @@
+{
+  "ranAt": "2026-11-26T14:46:23.299Z",
+  "base": "http://localhost:3100",
+  "results": [
+    {
+      "name": "Landing page opens on FAMILY_INTRO with the family photograph",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Landing page is static: invitation shown at once, no skip button, no animation frames running",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "States the lady is suffering from an osteoporotic fracture",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Home page words each start with a capital letter",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Invitation shows the exact text and Begin Her Journey",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Begin Her Journey opens registration",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Start Quiz → question 1 with the damaged hip above it (stacked, both visible), no intro replay",
+      "pass": true,
+      "detail": "bone 49.3125-408.65625, question from 420.65625"
+    },
+    {
+      "name": "Five primary correct → 140, five advances, zero backups, messages Step 1..5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "New Participant returns to FAMILY_INTRO and clears personal data",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4 primary + 1 recovery → 140, 5 advances, 1 backup, 6 attempts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4 primary + failed recovery → 112, 4 advances; messages numbered by successes (1,2,3,4)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Results show actual steps completed out of five",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "All wrong → 0, bone unchanged, 8 attempts, no repeats, backups exhausted for steps 4–5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Answer time excludes animation, milestone and feedback",
+      "pass": true,
+      "detail": "measured 6645 ms vs think 6100 ms"
+    },
+    {
+      "name": "Double-tap Submit + repeated Enter: one attempt, +28 once",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Refresh mid-animation: resumes at the milestone with saved gap/pores, no family replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Resize keeps the saved gap/pore state on the next question",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Resize + double Skip during animation: exact target pose, no duplicate award",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Refresh on a backup question: same backup, none extra consumed, bone restored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390×844: stacked quiz — hip above, question below, no overlap",
+      "pass": true,
+      "detail": "bone 46–405, panel from 405"
+    },
+    {
+      "name": "390×844: animation fills the viewport; fracture region and pen in frame",
+      "pass": true,
+      "detail": "[[-0.9,-0.17],[-0.03,-0.05],[0.81,0.1],[0.51,0.05],[0.6,-0.12],[0.64,-0.33]]"
+    },
+    {
+      "name": "768×1024: stacked quiz — hip above, question below, no overlap",
+      "pass": true,
+      "detail": "bone 46–486, panel from 486"
+    },
+    {
+      "name": "768×1024: animation fills the viewport; fracture region and pen in frame",
+      "pass": true,
+      "detail": "[[-0.93,-0.28],[-0.03,-0.08],[0.8,0.16],[0.5,0.08],[0.59,-0.2],[0.63,-0.52]]"
+    },
+    {
+      "name": "1366×768: stacked quiz — hip above, question below, no overlap",
+      "pass": true,
+      "detail": "bone 49–409, panel from 409"
+    },
+    {
+      "name": "1366×768: animation fills the viewport; fracture region and pen in frame",
+      "pass": true,
+      "detail": "[[-0.53,-0.38],[-0.02,-0.1],[0.44,0.21],[0.27,0.11],[0.33,-0.26],[0.34,-0.68]]"
+    },
+    {
+      "name": "1920×1080: stacked quiz — hip above, question below, no overlap",
+      "pass": true,
+      "detail": "bone 58–569, panel from 569"
+    },
+    {
+      "name": "1920×1080: animation fills the viewport; fracture region and pen in frame",
+      "pass": true,
+      "detail": "[[-0.53,-0.38],[-0.02,-0.1],[0.44,0.21],[0.28,0.11],[0.33,-0.26],[0.34,-0.68]]"
+    },
+    {
+      "name": "3840×2160: stacked quiz — hip above, question below, no overlap",
+      "pass": true,
+      "detail": "bone 58–1109, panel from 1109"
+    },
+    {
+      "name": "3840×2160: animation fills the viewport; fracture region and pen in frame",
+      "pass": true,
+      "detail": "[[-0.53,-0.38],[-0.02,-0.1],[0.44,0.21],[0.28,0.11],[0.33,-0.26],[0.34,-0.68]]"
+    },
+    {
+      "name": "Reduced motion: lands directly on the invitation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reduced motion: shortened animation still advances gap and pores one state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "WebGL failure → 2D bone fallback at the correct state (never the family artwork)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Missing family artwork: app still reaches the invitation and the quiz",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "…and question 1 opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Offline: result queued with visible status",
+      "pass": true,
+      "detail": "Offline — result queued, will sync automatically."
+    },
+    {
+      "name": "Back online: queued result synchronised",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Server re-scored the synced session (112, completed)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Admin Excel export is a real .xlsx",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Each question shows a running timer",
+      "pass": true,
+      "detail": "1.6"
+    },
+    {
+      "name": "Timer stops on submit and matches the recorded answer time",
+      "pass": true,
+      "detail": "{\"t\":1.7,\"done\":true,\"rec\":1.674}"
+    },
+    {
+      "name": "Timer restarts from zero on the next question",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reset button on the first page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reset asks for confirmation with the admin password",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wrong password is refused and nothing is reset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Cancel closes the dialog",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "After Reset the leaderboard starts from zero",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "Admin tab shows the empty leaderboard after Reset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Doctors who play after Reset appear on the leaderboard",
+      "pass": true,
+      "detail": "Dr After Reset sfxe (you)"
+    },
+    {
+      "name": "Reset button on the last (results) page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Registration asks only for doctor name and mobile (no affiliation, no email)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Results leaderboard comes from the server (all devices)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Leaderboard: same correct count → faster doctor ranks higher",
+      "pass": true,
+      "detail": "2 vs 3"
+    },
+    {
+      "name": "Leaderboard: more correct answers beat a faster time",
+      "pass": true,
+      "detail": "3 vs 4"
+    },
+    {
+      "name": "Leaderboard highlights the current doctor and shows correct answers",
+      "pass": true,
+      "detail": "{\"name\":\"Dr Four vr9a (you)\",\"you\":true,\"correct\":\"4/5 correct\"}"
+    },
+    {
+      "name": "Leaderboard shows no email or mobile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "#leaderboard opens the leaderboard screen (booth display)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Back from the leaderboard returns to the landing page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Landing page \"View leaderboard\" opens it",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Leaderboard fits a phone (no horizontal scroll)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "No Forteo logo image on any screen",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": " correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768}]"
+    },
+    {
+      "name": " correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768}]"
+    },
+    {
+      "name": " correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768}]"
+    },
+    {
+      "name": " correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768}]"
+    },
+    {
+      "name": " correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768}]"
+    },
+    {
+      "name": "badge 1366: shows doctor name",
+      "pass": true,
+      "detail": "Dr. Mona Saleh"
+    },
+    {
+      "name": "badge 1366: thanks doctor by name",
+      "pass": true,
+      "detail": "Thank you, Dr. Mona Saleh, for helping osteoporosis patients."
+    },
+    {
+      "name": "badge 1366: badge visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "badge 1366: no horizontal scroll",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "badge 1366: no \"Hip Challenge\" wording on the badge",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "badge 1366: Download badge saves a PNG (Forteo-thank-you-badge-Dr-Mona-Saleh.png)",
+      "pass": true,
+      "detail": "1080x1350"
+    },
+    {
+      "name": "badge 1366: cleared for next participant",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": " correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844}]"
+    },
+    {
+      "name": " wrong: inline feedback, no full-screen repair, gap and pores unchanged, no step message",
+      "pass": true,
+      "detail": "before {\"gap\":0.8,\"pore\":0.8,\"visual\":1} after {\"gap\":0.8,\"pore\":0.8,\"visual\":1}"
+    },
+    {
+      "name": " correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844}]"
+    },
+    {
+      "name": " correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844}]"
+    },
+    {
+      "name": " wrong: inline feedback, no full-screen repair, gap and pores unchanged, no step message",
+      "pass": true,
+      "detail": "before {\"gap\":0.4,\"pore\":0.4,\"visual\":3} after {\"gap\":0.4,\"pore\":0.4,\"visual\":3}"
+    },
+    {
+      "name": " correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844}]"
+    },
+    {
+      "name": " correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":390,\"h\":844}]"
+    },
+    {
+      "name": "badge 390: shows doctor name",
+      "pass": true,
+      "detail": "Dr. Karim Adel"
+    },
+    {
+      "name": "badge 390: thanks doctor by name",
+      "pass": true,
+      "detail": "Thank you, Dr. Karim Adel, for helping osteoporosis patients."
+    },
+    {
+      "name": "badge 390: badge visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "badge 390: no horizontal scroll",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "badge 390: no \"Hip Challenge\" wording on the badge",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "badge 390: Download badge saves a PNG (Forteo-thank-you-badge-Dr-Karim-Adel.png)",
+      "pass": true,
+      "detail": "1080x1350"
+    },
+    {
+      "name": "badge 390: cleared for next participant",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "First success correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768}]"
+    },
+    {
+      "name": "First success correct: gap AND pores interpolate together from the previous state (1/1 → 0.8/0.8)",
+      "pass": true,
+      "detail": "2 rendered frames + 5 timeline samples, 3 intermediate, first [1,1], last [0.8,0.8]"
+    },
+    {
+      "name": "First success: +28 once, milestone \"Step 1 done in her journey\" only after animation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "After the milestone the stacked quiz returns at the new state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Primary wrong wrong: inline feedback, no full-screen repair, gap and pores unchanged, no step message",
+      "pass": true,
+      "detail": "before {\"gap\":0.8,\"pore\":0.8,\"visual\":1} after {\"gap\":0.8,\"pore\":0.8,\"visual\":1}"
+    },
+    {
+      "name": "Backup offered for the same step",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Successful backup correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768}]"
+    },
+    {
+      "name": "Successful backup correct: gap AND pores interpolate together from the previous state (0.8/0.8 → 0.6/0.6)",
+      "pass": true,
+      "detail": "2 rendered frames + 5 timeline samples, 3 intermediate, first [0.8,0.8], last [0.6,0.6]"
+    },
+    {
+      "name": "Successful backup: completes the same step without duplicate points, \"Step 2 done in her journey\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Fifth step correct: question UI gone, hip fills viewport, no family, milestone only after the animation",
+      "pass": true,
+      "detail": "[{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"BONE_RESULT\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768},{\"phase\":\"MILESTONE\",\"full\":true,\"milestone\":false,\"panelHidden\":true,\"family\":false,\"w\":1366,\"h\":768}]"
+    },
+    {
+      "name": "Fifth step correct: gap AND pores interpolate together from the previous state (0.2/0.2 → 0/0)",
+      "pass": true,
+      "detail": "3 rendered frames + 5 timeline samples, 4 intermediate, first [0.2,0.2], last [0,0]"
+    },
+    {
+      "name": "Fifth step: \"Step 5 done in her journey\", 140, state 5 (gap 0, pores closed)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "After the fifth step the fracture is fully healed: one intact femur, no fragments, no debris",
+      "pass": true,
+      "detail": "{\"healed\":true,\"intact\":true,\"broken\":false,\"debris\":0}"
+    },
+    {
+      "name": "Pen repair stream ran during the fifth-step animation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Family appeared only on the landing page",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

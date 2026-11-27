@@ -1,0 +1,25 @@
+{
+  "name": "forteo-hip-challenge",
+  "version": "1.0.0",
+  "description": "Forteo Hip Challenge congress quiz (EVA Pharma)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "build:model": "node tools/build-model.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/oswald": "^5.3.0",
+    "better-sqlite3": "^13.0.3",
+    "exceljs": "^4.4.0",
+    "express": "^4.22.3",
+    "three": "^0.170.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

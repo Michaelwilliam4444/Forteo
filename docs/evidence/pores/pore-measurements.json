@@ -1,0 +1,117 @@
+{
+  "regions": {
+    "femoral shaft": [
+      585,
+      720,
+      655,
+      860
+    ],
+    "pubic ramus (pelvis)": [
+      690,
+      110,
+      800,
+      250
+    ]
+  },
+  "darkThreshold": 135,
+  "targets": [
+    1.0,
+    0.8,
+    0.6,
+    0.4,
+    0.2,
+    0.0
+  ],
+  "rows": [
+    {
+      "state": 0,
+      "femoral shaft": {
+        "poreAreaFraction": 0.5067,
+        "meanPoreDiameterPx": 15.55,
+        "poreCount": 15,
+        "diameterVsState0": 1.0
+      },
+      "pubic ramus (pelvis)": {
+        "poreAreaFraction": 0.4357,
+        "meanPoreDiameterPx": 11.52,
+        "poreCount": 29,
+        "diameterVsState0": 1.0
+      }
+    },
+    {
+      "state": 1,
+      "femoral shaft": {
+        "poreAreaFraction": 0.4073,
+        "meanPoreDiameterPx": 11.63,
+        "poreCount": 29,
+        "diameterVsState0": 0.748
+      },
+      "pubic ramus (pelvis)": {
+        "poreAreaFraction": 0.3449,
+        "meanPoreDiameterPx": 10.08,
+        "poreCount": 47,
+        "diameterVsState0": 0.875
+      }
+    },
+    {
+      "state": 2,
+      "femoral shaft": {
+        "poreAreaFraction": 0.2545,
+        "meanPoreDiameterPx": 8.93,
+        "poreCount": 32,
+        "diameterVsState0": 0.574
+      },
+      "pubic ramus (pelvis)": {
+        "poreAreaFraction": 0.1929,
+        "meanPoreDiameterPx": 6.62,
+        "poreCount": 70,
+        "diameterVsState0": 0.575
+      }
+    },
+    {
+      "state": 3,
+      "femoral shaft": {
+        "poreAreaFraction": 0.1272,
+        "meanPoreDiameterPx": 5.81,
+        "poreCount": 35,
+        "diameterVsState0": 0.374
+      },
+      "pubic ramus (pelvis)": {
+        "poreAreaFraction": 0.0764,
+        "meanPoreDiameterPx": 5.0,
+        "poreCount": 53,
+        "diameterVsState0": 0.434
+      }
+    },
+    {
+      "state": 4,
+      "femoral shaft": {
+        "poreAreaFraction": 0.0111,
+        "meanPoreDiameterPx": 3.16,
+        "poreCount": 11,
+        "diameterVsState0": 0.203
+      },
+      "pubic ramus (pelvis)": {
+        "poreAreaFraction": 0.0049,
+        "meanPoreDiameterPx": 2.89,
+        "poreCount": 8,
+        "diameterVsState0": 0.251
+      }
+    },
+    {
+      "state": 5,
+      "femoral shaft": {
+        "poreAreaFraction": 0.0,
+        "meanPoreDiameterPx": 0.0,
+        "poreCount": 0,
+        "diameterVsState0": 0.0
+      },
+      "pubic ramus (pelvis)": {
+        "poreAreaFraction": 0.0,
+        "meanPoreDiameterPx": 0.0,
+        "poreCount": 0,
+        "diameterVsState0": 0.0
+      }
+    }
+  ]
+}

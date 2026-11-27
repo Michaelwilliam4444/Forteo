@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forteo Hip Challenge</title>
+<link rel="preload" href="fonts/oswald-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app" data-phase="LOADING">
+
+  <!-- FAMILY_INTRO: initial landing page / New Participant only -->
+  <section id="scr-family" class="family" hidden aria-label="Her story">
+    <canvas id="family-canvas" class="family-canvas" role="img" aria-label="The family from the Forteo brochure in a garden: grandmother, grandfather and their grandchildren."></canvas>
+    <div class="team-tabs"><button id="btn-lb-open" class="admin-tab" type="button" aria-label="Admin: leaderboard">Admin</button><button id="btn-reset-first" class="admin-tab reset-tab" type="button">Reset</button></div>
+    <header class="family-logos">
+      <span class="logo-spacer" aria-hidden="true"></span>
+      <img src="assets/logo-eva.png" alt="EVA Pharma">
+    </header>
+    <div id="family-caption" class="family-caption" aria-live="polite"></div>
+    <div id="invitation" class="invitation" hidden>
+      <div class="invite-band"><span>Her story</span></div>
+      <h1 class="invite-statement" id="invite-statement">The lady is suffering from an Osteoporotic Fracture.</h1>
+      <p class="invite-text" id="invite-text">Help the lady in her journey from Fracture to Prevention</p>
+      <button id="btn-begin" class="btn-primary" type="button">Begin Her Journey</button>
+      <p class="hcp">For healthcare professionals only.</p>
+    </div>
+    <button id="btn-skip-intro" class="btn-ghost skip-intro" type="button">Skip intro</button>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="scr-register" class="register" hidden>
+    <div class="band"><span class="band-logo logo-spacer" aria-hidden="true"></span><h1>The Hip Challenge</h1><img src="assets/logo-eva.png" alt="EVA Pharma" class="band-logo"></div>
+    <div class="reg-body">
+      <div class="reg-copy">
+        <p class="lede">Five steps on the pelvis and proximal femur. Each step completed earns 28 points, up to 140.</p>
+        <ul class="rules">
+          <li><b>28</b> points for each completed step</li>
+          <li><b>3</b> backup questions shared across your session</li>
+          <li>Leaderboard: most correct first, then fastest</li>
+        </ul>
+      </div>
+      <form id="reg-form" class="reg-form" novalidate>
+        <label for="f-name">Doctor name</label>
+        <input id="f-name" name="name" autocomplete="name" maxlength="120" required>
+        <p class="err" id="e-name"></p>
+        <label for="f-mobile">Mobile number (with country code)</label>
+        <input id="f-mobile" name="mobile" type="tel" inputmode="tel" placeholder="+20 100 123 4567" maxlength="24" required>
+        <p class="err" id="e-mobile"></p>
+        <div class="notice">
+          <p><b>How we use your data.</b> EVA Pharma uses your name and mobile number only to run this challenge, rank results and contact winners. Your name, score and time appear on the challenge leaderboard; your mobile number is never shown.</p>
+          <label class="check" for="f-consent"><input id="f-consent" type="checkbox"> I agree to my details being used as described above.</label>
+          <p class="err" id="e-consent"></p>
+        </div>
+        <button id="btn-start" class="btn-primary" type="submit" disabled>Preparing the hip model…</button>
+        <p class="hcp">For healthcare professionals only.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- QUIZ: hip on top, question or feedback below. The hip stage is persistent. -->
+  <section id="scr-quiz" class="quiz" hidden>
+    <header class="quiz-head">
+      <span class="logo-spacer" aria-hidden="true"></span>
+      <div class="journey" aria-label="Journey progress">
+        <ol class="steps" id="steps"></ol>
+        <span class="score" id="hud-score" aria-live="polite">0 / 140</span>
+      </div>
+      <img src="assets/logo-eva.png" alt="EVA Pharma">
+    </header>
+    <div id="bone-stage" class="bone-stage">
+      <div id="bone-host" class="bone-host"></div>
+      <p class="edu-note" id="edu-note"></p>
+      <p class="credit">3D anatomy: BodyParts3D © The Database Center for Life Science, CC BY-SA 2.1 JP (modified)</p>
+      <button id="btn-skip-anim" class="btn-ghost skip-anim" type="button" hidden>Skip animation</button>
+      <div id="milestone" class="milestone" hidden role="status" aria-live="polite">
+        <div class="milestone-card">
+          <p class="plus">+28</p>
+          <h2 id="ms-title"></h2>
+          <ol class="steps big" id="ms-steps"></ol>
+          <button id="btn-ms-continue" class="btn-primary" type="button">Continue</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel" id="panel">
+      <div id="q-box" class="q-box">
+        <p class="q-meta"><span id="q-stage"></span><span id="q-kind" class="chip" hidden>Backup question</span><span id="q-demo" class="chip demo" hidden>DEMO content</span><span class="q-timer" id="q-timer" role="timer" aria-label="Time on this question">⏱ 0.0 s</span></p>
+        <h2 id="q-text" class="q-text"></h2>
+        <div id="q-options" class="options" role="radiogroup" aria-labelledby="q-text"></div>
+        <div class="q-actions"><span class="kbd-hint">Keys 1–4 select · Enter submits</span><button id="btn-submit" class="btn-primary" type="button" disabled>Submit</button></div>
+      </div>
+      <div id="fb-box" class="fb-box" hidden role="status" aria-live="polite">
+        <p class="fb-kicker" id="fb-kicker"></p>
+        <h2 id="fb-title"></h2>
+        <p id="fb-body" class="fb-body"></p>
+        <p id="fb-ref" class="fb-ref"></p>
+        <button id="btn-fb-continue" class="btn-primary" type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="scr-results" class="results" hidden>
+    <div class="band"><span class="band-logo logo-spacer" aria-hidden="true"></span><h1>Her journey</h1><img src="assets/logo-eva.png" alt="EVA Pharma" class="band-logo"></div>
+    <div class="res-grid">
+      <div class="badge-wrap">
+        <div class="badge" id="badge" role="img" aria-labelledby="badge-thanks">
+          <div class="medal">
+            <div class="medal-inner">
+              <span class="medal-title">Thank you</span>
+              <ol class="medal-steps" id="badge-steps" aria-hidden="true"></ol>
+              <span class="medal-line">From Fracture to Prevention</span>
+            </div>
+          </div>
+          <div class="ribbon"><span id="badge-name"></span></div>
+        </div>
+        <p class="badge-thanks" id="badge-thanks"></p>
+        <button id="btn-badge" class="btn-badge" type="button">Download badge</button>
+        <p class="badge-msg" id="badge-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="res-copy">
+        <p class="eyebrow">Challenge complete</p>
+        <h2 id="r-name" class="r-name"></h2>
+        <p class="big-score"><span id="r-score"></span><small>/ 140</small></p>
+        <ol class="steps big" id="r-steps"></ol>
+        <dl class="stats">
+          <div><dt>Journey steps completed</dt><dd id="r-stages"></dd></div>
+          <div><dt>Backup questions used</dt><dd id="r-backups"></dd></div>
+          <div><dt>Answer time</dt><dd id="r-time"></dd></div>
+        </dl>
+        <p class="closing" id="r-closing"></p>
+        <p class="sync" id="r-sync"></p>
+        <div class="row">
+          <button id="btn-review" class="btn-ghost" type="button">Review answers</button>
+          <button id="btn-new" class="btn-primary" type="button">New participant</button>
+          <button id="btn-reset-last" class="btn-ghost btn-reset" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="res-side">
+          <section class="lb-card" aria-labelledby="r-lb-title">
+            <h3 id="r-lb-title" class="lb-title">Leaderboard <small>most correct, then fastest</small></h3>
+            <div class="lb-head"><span>#</span><span>Doctor</span><span>Correct</span><span>Score</span><span>Time</span></div>
+            <ol class="lb" id="r-lb"></ol>
+            <p class="lb-src" id="r-lb-src"></p>
+        </section>
+        <figure class="res-bone"><img id="r-bone" alt="Hip state reached"><figcaption id="r-note"></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD (from the landing page, or #leaderboard for a booth screen) -->
+  <section id="scr-leaderboard" class="leaderboard-screen" hidden>
+    <div class="band"><span class="band-logo logo-spacer" aria-hidden="true"></span><h1>Admin</h1><img src="assets/logo-eva.png" alt="EVA Pharma" class="band-logo"></div>
+    <div class="lb-wrap">
+      <div class="lb-tabs" role="presentation"><span>Leaderboard</span></div>
+      <p class="lb-rule">Ranked by most correct answers, then fastest total answer time.</p>
+      <div class="lb-head"><span>#</span><span>Doctor</span><span>Correct</span><span>Score</span><span>Time</span></div>
+      <ol class="lb big" id="lb-list"></ol>
+      <p class="lb-src" id="lb-src"></p>
+      <a class="lb-admin-link" id="lb-admin-link" href="admin/">Full admin dashboard and Excel export (password required) →</a>
+      <button id="btn-lb-back" class="btn-primary" type="button">Back</button>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="scr-review" class="review" hidden>
+    <div class="review-wrap">
+      <h2>Your answers</h2>
+      <ol id="review-list" class="review-list"></ol>
+      <button id="btn-review-back" class="btn-primary" type="button">Back to results</button>
+    </div>
+  </section>
+
+  <!-- Reset leaderboard (team use after demo runs) -->
+  <div id="reset-dlg" class="modal" hidden>
+    <form class="modal-card" id="reset-form" role="dialog" aria-modal="true" aria-labelledby="reset-title" novalidate>
+      <h2 id="reset-title">Reset the leaderboard?</h2>
+      <p>Use this after the EVA Pharma team has tried the demo. The leaderboard starts again from zero, as if no one has played yet. Results are not deleted: they stay in the admin Excel export on a “Before reset” sheet.</p>
+      <label for="reset-pass" id="reset-pass-label">Admin password</label>
+      <input id="reset-pass" type="password" autocomplete="current-password">
+      <p class="err" id="reset-err" role="alert"></p>
+      <div class="row"><button type="button" class="btn-ghost" id="reset-cancel">Cancel</button><button type="submit" class="btn-primary btn-danger" id="reset-go">Reset leaderboard</button></div>
+    </form>
+  </div>
+  <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+
+  <div id="loading" class="loading" role="status">Loading…</div>
+  <button id="btn-fs" class="fs-btn" type="button" hidden aria-label="Enter full screen">⤢</button>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

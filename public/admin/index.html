@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hip Challenge Admin</title>
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<main>
+  <header><h1>Hip Challenge — operator</h1><button id="logout" hidden>Sign out</button></header>
+  <form id="login" class="card">
+    <label for="pw">Admin password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+    <p id="login-err" class="err"></p>
+  </form>
+  <section id="panel" hidden>
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search name, mobile, session ID">
+      <select id="filter"><option value="all">All sessions</option><option value="completed">Completed (ranked)</option><option value="incomplete">Incomplete / in progress</option><option value="interrupted">Interrupted / resumed</option></select>
+      <a id="export" class="btn" href="/api/admin/export.xlsx">Export Excel</a>
+    </div>
+    <p id="count" class="muted"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rank</th><th>Doctor</th><th>Mobile</th><th>Score</th><th>Stages</th><th>Backups</th><th>Answer time</th><th>Status</th><th>Interrupted</th><th>Completed (Cairo)</th><th>Session</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

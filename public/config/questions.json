@@ -1,0 +1,232 @@
+{
+  "version": "eoa-2026-11-26",
+  "status": "Client questions (Activation_EOA.docx, 26 Nov 2026). Rationale and references not supplied; medical/regulatory approval to be confirmed by the brand team.",
+  "clinicalCopy": {
+    "educationalNote": "Educational game visualization. Quiz progress does not represent treatment response, treatment duration, or fracture healing.",
+    "incorrectFeedback": "Not this time. Her hip stays as it is.",
+    "closingLine": "From Fracture to Prevention.",
+    "invitation": "Help the lady in her journey from Fracture to Prevention",
+    "patientStatement": "The lady is suffering from an Osteoporotic Fracture."
+  },
+  "primaryQuestions": [
+    {
+      "id": "P1",
+      "demo": false,
+      "text": "Which statement is right?",
+      "options": [
+        {
+          "id": "A",
+          "label": "Anabolic therapy inhibits bone resorption"
+        },
+        {
+          "id": "B",
+          "label": "Antiresorptive therapy and anabolic therapy stimulate osteoblasts and build new bone"
+        },
+        {
+          "id": "C",
+          "label": "Antiresorptive therapy stimulates osteoblasts and builds new bone"
+        },
+        {
+          "id": "D",
+          "label": "Anabolic therapy stimulates osteoblasts and builds new bone"
+        }
+      ],
+      "correctOptionId": "D",
+      "rationale": "",
+      "reference": ""
+    },
+    {
+      "id": "P2",
+      "demo": false,
+      "text": "Which of the following is NOT an indication for Forteo?",
+      "options": [
+        {
+          "id": "A",
+          "label": "Osteoporosis in men"
+        },
+        {
+          "id": "B",
+          "label": "Long-term chronic arthritis"
+        },
+        {
+          "id": "C",
+          "label": "Glucocorticoid-induced osteoporosis"
+        },
+        {
+          "id": "D",
+          "label": "Postmenopausal osteoporosis"
+        }
+      ],
+      "correctOptionId": "B",
+      "rationale": "",
+      "reference": ""
+    },
+    {
+      "id": "P3",
+      "demo": false,
+      "text": "How should Forteo be stored after first use?",
+      "options": [
+        {
+          "id": "A",
+          "label": "At room temperature"
+        },
+        {
+          "id": "B",
+          "label": "Frozen"
+        },
+        {
+          "id": "C",
+          "label": "Refrigerated at 2–8°C"
+        },
+        {
+          "id": "D",
+          "label": "At high temperature"
+        }
+      ],
+      "correctOptionId": "C",
+      "rationale": "",
+      "reference": ""
+    },
+    {
+      "id": "P4",
+      "demo": false,
+      "text": "What did the FDA remove from the Forteo label in November 2020?",
+      "options": [
+        {
+          "id": "A",
+          "label": "Black box osteosarcoma warning"
+        },
+        {
+          "id": "B",
+          "label": "12-month treatment limit"
+        },
+        {
+          "id": "C",
+          "label": "COPD warning"
+        },
+        {
+          "id": "D",
+          "label": "Six-month testing requirement"
+        }
+      ],
+      "correctOptionId": "A",
+      "rationale": "",
+      "reference": ""
+    },
+    {
+      "id": "P5",
+      "demo": false,
+      "text": "Which of the following patient profiles represents an ideal candidate for FORTEO as a first-line therapy?",
+      "options": [
+        {
+          "id": "A",
+          "label": "Patients with recent (within 12 months) or multiple fragility fractures"
+        },
+        {
+          "id": "B",
+          "label": "Patients with severe skeletal fragility (T-score ≤ −3.0 or FRAX® >30% MOF / >4.5% hip)"
+        },
+        {
+          "id": "C",
+          "label": "Adults ≥40 years receiving high-dose glucocorticoids (prednisone equivalent ≥30 mg/day for ≥30 days)"
+        },
+        {
+          "id": "D",
+          "label": "All of the above"
+        }
+      ],
+      "correctOptionId": "D",
+      "rationale": "",
+      "reference": ""
+    }
+  ],
+  "backupQuestions": [
+    {
+      "id": "B1",
+      "demo": false,
+      "text": "What makes Forteo unique among osteoporosis treatments?",
+      "options": [
+        {
+          "id": "A",
+          "label": "Works only in men"
+        },
+        {
+          "id": "B",
+          "label": "Inhibits bone resorption"
+        },
+        {
+          "id": "C",
+          "label": "Suppresses bone turnover"
+        },
+        {
+          "id": "D",
+          "label": "Stimulates osteoblasts"
+        }
+      ],
+      "correctOptionId": "D",
+      "rationale": "",
+      "reference": ""
+    },
+    {
+      "id": "B2",
+      "demo": false,
+      "text": "Which is a strict contraindication for Forteo?",
+      "options": [
+        {
+          "id": "A",
+          "label": "Postmenopausal osteoporosis"
+        },
+        {
+          "id": "B",
+          "label": "Male hypogonadal osteoporosis"
+        },
+        {
+          "id": "C",
+          "label": "Systemic glucocorticoid use"
+        },
+        {
+          "id": "D",
+          "label": "Severe renal impairment"
+        }
+      ],
+      "correctOptionId": "D",
+      "rationale": "",
+      "reference": ""
+    },
+    {
+      "id": "B3",
+      "demo": false,
+      "text": "After two vertebral fractures, how much can the risk of a third increase?",
+      "options": [
+        {
+          "id": "A",
+          "label": "86%"
+        },
+        {
+          "id": "B",
+          "label": "7–9-fold"
+        },
+        {
+          "id": "C",
+          "label": "3-fold"
+        },
+        {
+          "id": "D",
+          "label": "5-fold"
+        }
+      ],
+      "correctOptionId": "B",
+      "rationale": "",
+      "reference": ""
+    }
+  ],
+  "animation": {
+    "correctDurationMs": 7000,
+    "holdMs": 1000,
+    "reducedMotionDurationMs": 1600
+  },
+  "visual": {
+    "boneStage": "light",
+    "_note": "\"light\" = brochure environment (brief, 9 Nov). \"dark\" = studio backdrop like the glass-hip reference. Review either with ?stage=dark or ?stage=light."
+  }
+}

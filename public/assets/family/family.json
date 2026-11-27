@@ -1,0 +1,93 @@
+{
+ "source": "BX0223B9086_042026_letter.pdf, PDF page 3 cover photo, crop (40, 420, 1285, 1440)",
+ "size": [
+  1245,
+  1020
+ ],
+ "layers": {
+  "boy": {
+   "file": "boy.webp",
+   "x": 28,
+   "y": 219,
+   "w": 319,
+   "h": 717
+  },
+  "grandpa": {
+   "file": "grandpa.webp",
+   "x": 249,
+   "y": 156,
+   "w": 311,
+   "h": 796
+  },
+  "grandpaArm": {
+   "file": "grandpa-arm.webp",
+   "x": 229,
+   "y": 71,
+   "w": 157,
+   "h": 246
+  },
+  "girl": {
+   "file": "girl.webp",
+   "x": 846,
+   "y": 267,
+   "w": 399,
+   "h": 742
+  },
+  "grandma": {
+   "file": "grandma.webp",
+   "x": 528,
+   "y": 116,
+   "w": 492,
+   "h": 850
+  }
+ },
+ "pivots": {
+  "grandpaShoulder": [
+   355,
+   295
+  ],
+  "grandmaElbow": [
+   560,
+   418
+  ],
+  "grandmaFeet": [
+   660,
+   980
+  ],
+  "grandmaHip": [
+   695,
+   565
+  ],
+  "girlShoulder": [
+   1040,
+   442
+  ],
+  "girlHand": [
+   822,
+   430
+  ],
+  "grandmaHand": [
+   822,
+   430
+  ],
+  "girlFeet": [
+   1130,
+   980
+  ],
+  "boyFeet": [
+   160,
+   980
+  ],
+  "grandpaFeet": [
+   430,
+   980
+  ]
+ },
+ "order": [
+  "boy",
+  "grandpa",
+  "grandpaArm",
+  "girl",
+  "grandma"
+ ]
+}
