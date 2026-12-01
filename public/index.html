@@ -158,6 +158,7 @@
       <div class="lb-head"><span>#</span><span>Doctor</span><span>Correct</span><span>Score</span><span>Time</span></div>
       <ol class="lb big" id="lb-list"></ol>
       <p class="lb-src" id="lb-src"></p>
+      <button id="btn-answers" class="btn-badge btn-answers" type="button">Download doctors’ answers (Excel)</button>
       <a class="lb-admin-link" id="lb-admin-link" href="admin/">Full admin dashboard and Excel export (password required) →</a>
       <button id="btn-lb-back" class="btn-primary" type="button">Back</button>
     </div>
@@ -181,6 +182,16 @@
       <input id="reset-pass" type="password" autocomplete="current-password">
       <p class="err" id="reset-err" role="alert"></p>
       <div class="row"><button type="button" class="btn-ghost" id="reset-cancel">Cancel</button><button type="submit" class="btn-primary btn-danger" id="reset-go">Reset leaderboard</button></div>
+    </form>
+  </div>
+  <div id="answers-dlg" class="modal" hidden>
+    <form class="modal-card" id="answers-form" role="dialog" aria-modal="true" aria-labelledby="answers-title" novalidate>
+      <h2 id="answers-title">Download doctors’ answers</h2>
+      <p>An Excel file with every doctor on the current leaderboard, by name and mobile number, showing what they answered on each question, whether it was correct, and how long it took. It contains contact details, so it needs the admin password.</p>
+      <label for="answers-pass">Admin password</label>
+      <input id="answers-pass" type="password" autocomplete="current-password">
+      <p class="err" id="answers-err" role="alert"></p>
+      <div class="row"><button type="button" class="btn-ghost" id="answers-cancel">Cancel</button><button type="submit" class="btn-primary" id="answers-go">Download Excel</button></div>
     </form>
   </div>
   <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>

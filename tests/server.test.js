@@ -170,3 +170,22 @@ test('Reset: password-protected; leaderboard starts from zero; results kept in t
   assert.deepEqual(names(wb.getWorksheet('Results')), ['Dr Real Congress']);
   assert.ok(names(wb.getWorksheet('Before reset')).includes('Eva Demo Tester'));
 });
+
+test('Download answers: password-protected Excel of every doctor and what they answered', async () => {
+  const run = attemptsFor([[P[0], 1, 1200], [P[1], 0, 2100], [B[0], 1, 900], [P[2], 1, 800], [P[3], 1, 700], [P[4], 1, 600]]);
+  await put('sess-answers-01', body('Dr Answers Check', run, { mobile: '+20 0122 333 4444' }));
+  const post = (password) => fetch(`${base}/api/leaderboard/answers.xlsx`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password }) });
+  assert.equal((await post('wrong')).status, 401);
+  const r = await post('test-pass-123'); assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-disposition'), /forteo-doctors-answers-.*\.xlsx/);
+  const ExcelJS = (await import('exceljs')).default; const wb = new ExcelJS.Workbook(); await wb.xlsx.load(Buffer.from(await r.arrayBuffer()));
+  const ws = wb.getWorksheet('Answers by doctor'); const head = ws.getRow(1).values.slice(1);
+  const row = ws.getSheetValues().slice(2).find(v => v && v[2] === 'Dr Answers Check');
+  assert.ok(row, 'doctor listed by name'); assert.equal(row[3], '+20 0122 333 4444');
+  const col = (h) => head.findIndex(x => String(x).startsWith(h)) + 1;
+  assert.match(String(row[col('Q1:')]), /^[A-D]\. /); assert.match(String(row[col('Q1 result')]), /^✓ 1\.2 s/);
+  assert.match(String(row[col('Q2 result')]), /^✗/); assert.match(String(row[col('Backup 1 result')]), /^✓/);
+  const long = wb.getWorksheet('All answers').getSheetValues().slice(2).filter(v => v && v[2] === 'Dr Answers Check');
+  assert.equal(long.length, 6);
+  assert.ok(wb.getWorksheet('Questions').rowCount >= 9);
+});

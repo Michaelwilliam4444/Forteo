@@ -109,3 +109,59 @@ export async function buildWorkbook(db, { includeIncompleteInRanking = false } =
   styleHeader(wl);
   return wb;
 }
+
+// Answers workbook (leaderboard → "Download answers"): every doctor in the current leaderboard round,
+// by name, with what they answered on each question, whether it was right, and how long it took.
+export async function buildAnswersWorkbook(db, configs, { round = getRound(db) } = {}) {
+  const wb = new ExcelJS.Workbook(); wb.creator = 'Forteo Hip Challenge'; wb.created = new Date();
+  const sessions = db.prepare('SELECT * FROM sessions WHERE lb_round = ?').all(round).map(r => ({ ...r, totalAnswerMs: r.total_answer_ms }));
+  const ranked = rankSessions(sessions.filter(r => r.status === 'completed'));
+  const rows = [...ranked, ...sessions.filter(r => r.status !== 'completed').sort((a, b) => a.created_at < b.created_at ? -1 : 1)];
+  const attempts = db.prepare('SELECT * FROM attempts WHERE session_id = ? ORDER BY seq');
+  const cfgOf = (v) => configs.get(v) || [...configs.values()].at(-1);
+  const base = [...configs.values()].at(-1);
+  const qs = [...base.primaryQuestions.map((q, i) => ({ ...q, label: `Q${i + 1}` })), ...base.backupQuestions.map((q, i) => ({ ...q, label: `Backup ${i + 1}` }))];
+  const optText = (cfg, qid, oid) => { const q = [...cfg.primaryQuestions, ...cfg.backupQuestions].find(x => x.id === qid); const o = q?.options.find(x => x.id === oid); return o ? `${oid}. ${o.label}` : oid; };
+  const GREEN = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE3F2C8' } }, RED = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8D7D7' } };
+
+  // Sheet 1: one row per doctor, one column pair per question
+  const ws = wb.addWorksheet('Answers by doctor');
+  ws.columns = [
+    { header: 'Rank', key: 'rank', width: 6 }, { header: 'Doctor name', key: 'name', width: 26 }, { header: 'Mobile', key: 'mobile', width: 18 },
+    { header: 'Score', key: 'score', width: 7 }, { header: 'Correct', key: 'correct', width: 8 }, { header: 'Total time (s)', key: 'secs', width: 11, style: { numFmt: '0.0' } },
+    { header: 'Status', key: 'status', width: 11 }, { header: 'Finished (Cairo)', key: 'cairo', width: 30 },
+    ...qs.flatMap(q => [{ header: `${q.label}: ${q.text}`, key: `a_${q.id}`, width: 34 }, { header: `${q.label} result`, key: `r_${q.id}`, width: 12 }]),
+  ];
+  // Sheet 2: one row per answer
+  const wl = wb.addWorksheet('All answers');
+  wl.columns = [
+    { header: 'Rank', key: 'rank', width: 6 }, { header: 'Doctor name', key: 'name', width: 26 }, { header: 'Mobile', key: 'mobile', width: 18 },
+    { header: 'Question', key: 'ql', width: 10 }, { header: 'Question text', key: 'qt', width: 60 },
+    { header: "Doctor's answer", key: 'ans', width: 46 }, { header: 'Correct answer', key: 'right', width: 46 },
+    { header: 'Result', key: 'res', width: 9 }, { header: 'Time (s)', key: 'secs', width: 9, style: { numFmt: '0.0' } },
+  ];
+  for (const s of rows) {
+    const cfg = cfgOf(s.config_version);
+    const at = attempts.all(s.session_id);
+    const rec = { rank: s.rank ?? '', name: safeText(s.doctor_name), mobile: String(s.mobile), score: s.score, correct: `${s.stages_completed}/5`,
+      secs: s.total_answer_ms / 1000, status: s.status === 'completed' ? 'Completed' : 'In progress', cairo: cairoTimestamp(s.completed_at) };
+    const marks = [];
+    for (const a of at) {
+      const q = qs.find(x => x.id === a.question_id); if (!q) continue;
+      rec[`a_${q.id}`] = safeText(optText(cfg, a.question_id, a.option_id));
+      rec[`r_${q.id}`] = `${a.correct ? '✓' : '✗'} ${(a.answer_ms / 1000).toFixed(1)} s`; marks.push([q.id, a.correct]);
+      const lr = wl.addRow({ rank: s.rank ?? '', name: safeText(s.doctor_name), mobile: String(s.mobile), ql: q.label, qt: q.text,
+        ans: safeText(optText(cfg, a.question_id, a.option_id)), right: optText(cfg, a.question_id, q.correctOptionId), res: a.correct ? 'Correct' : 'Wrong', secs: a.answer_ms / 1000 });
+      lr.getCell('res').fill = a.correct ? GREEN : RED; lr.getCell('mobile').value = String(s.mobile);
+    }
+    const row = ws.addRow(rec); row.getCell('mobile').value = String(s.mobile);
+    for (const [qid, ok] of marks) { row.getCell(`a_${qid}`).fill = ok ? GREEN : RED; row.getCell(`r_${qid}`).fill = ok ? GREEN : RED; }
+  }
+  // Sheet 3: answer key
+  const wk = wb.addWorksheet('Questions');
+  wk.columns = [{ header: 'Question', key: 'l', width: 10 }, { header: 'Text', key: 't', width: 70 }, { header: 'Correct answer', key: 'c', width: 60 }];
+  for (const q of qs) wk.addRow({ l: q.label, t: q.text, c: optText(base, q.id, q.correctOptionId) });
+  for (const w of [ws, wl, wk]) { styleHeader(w); w.getRow(1).alignment = { wrapText: true, vertical: 'top' }; }
+  ws.getRow(1).height = 60; ws.views = [{ state: 'frozen', ySplit: 1, xSplit: 2 }];
+  return wb;
+}

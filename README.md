@@ -150,3 +150,10 @@ Latest results, screenshots and animation frames are in `docs/evidence/`.
 ## Update 26 Nov (4): glass bone restored
 
 - The bone is back to the clear glass shell over the porous interior (client screenshot). Its pores shrink with every correct answer (pore level 1, 0.8, 0.6, 0.4, 0.2, 0) and the bone is solid when healed (`evidence/pore-steps.png`). The ivory surface and the brown surface pits were removed.
+
+## Update 1 Dec: download doctors' answers
+
+- Leaderboard screen (Admin tab) → **Download doctors’ answers (Excel)**, protected by the admin password. Covers the current leaderboard round (after the last Reset). Three sheets:
+  - *Answers by doctor*: one row per doctor (rank, name, mobile, score, correct count, total time), then each question’s chosen answer and ✓/✗ with time, coloured green/red.
+  - *All answers*: one row per answer, with the question text, the doctor’s answer, the correct answer, the result and the time.
+  - *Questions*: the answer key.

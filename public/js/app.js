@@ -287,7 +287,7 @@ async function refreshResultsBoard() {
 }
 async function enterLeaderboard() {
   const draw = async () => { const d = await loadLeaderboard({ sessionId: state?.sessionId || '', limit: 10, preview: PREVIEW }); renderLeaderboard($('lb-list'), d, { total: STAGES }); $('lb-src').textContent = lbSource(d); };
-  $('lb-admin-link').hidden = PREVIEW;
+  $('lb-admin-link').hidden = PREVIEW; $('btn-answers').hidden = PREVIEW;
   await draw(); clearInterval(lbTimer); lbTimer = setInterval(draw, 15000);
   $('btn-lb-back').focus({ preventScroll: true });
 }
@@ -368,6 +368,22 @@ function wireUi() {
   const closeReset = () => { $('reset-dlg').hidden = true; resetReturn?.focus?.(); };
   $('btn-reset-first').addEventListener('click', openReset); $('btn-reset-last').addEventListener('click', openReset);
   $('reset-cancel').addEventListener('click', closeReset);
+  // Download every doctor's answers (Excel), from the leaderboard screen
+  const closeAnswers = () => { $('answers-dlg').hidden = true; $('btn-answers').focus(); };
+  $('btn-answers').addEventListener('click', () => { $('answers-err').textContent = ''; $('answers-pass').value = ''; $('answers-dlg').hidden = false; $('answers-pass').focus(); });
+  $('answers-cancel').addEventListener('click', closeAnswers);
+  $('answers-dlg').addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAnswers(); });
+  $('answers-form').addEventListener('submit', async (e) => {
+    e.preventDefault(); const go = $('answers-go'); go.disabled = true; $('answers-err').textContent = ''; go.textContent = 'Preparing…';
+    try {
+      const res = await fetch('api/leaderboard/answers.xlsx', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: $('answers-pass').value }) });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Download failed (${res.status}).`);
+      const blob = await res.blob(); const name = (res.headers.get('content-disposition') || '').match(/filename="([^"]+)"/)?.[1] || 'forteo-doctors-answers.xlsx';
+      const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000); closeAnswers(); toast('Answers downloaded as Excel.');
+    } catch (err) { $('answers-err').textContent = err.message || 'Download failed.'; }
+    finally { go.disabled = false; go.textContent = 'Download Excel'; }
+  });
   $('reset-dlg').addEventListener('keydown', (e) => { if (e.key === 'Escape') closeReset(); });
   $('reset-form').addEventListener('submit', async (e) => {
     e.preventDefault(); const go = $('reset-go'); go.disabled = true; $('reset-err').textContent = '';

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDb, getRound, resetLeaderboard } from './db.js';
-import { buildWorkbook, rankedCompleted } from './export.js';
+import { buildAnswersWorkbook, buildWorkbook, rankedCompleted } from './export.js';
 import { replay, summary, validateConfig } from '../shared/engine.js';
 import { cairoTimestamp } from '../shared/ranking.js';
 
@@ -85,16 +85,28 @@ export function createApp({ dbFile = process.env.DB_FILE || path.join(ROOT, 'dat
   // Reset (Eva Pharma team, after demo runs): starts a new leaderboard round. Nothing is deleted —
   // earlier sessions stay in the admin export on a "Before reset" sheet. Needs the admin password
   // (or an admin login) so a participant cannot wipe the board.
-  app.post('/api/leaderboard/reset', (req, res) => {
-    if (!adminEnabled) return res.status(503).json({ error: 'Reset needs ADMIN_PASSWORD and SESSION_SECRET on the server.' });
+  // Team actions from the leaderboard screen: admin cookie, or the admin password in the request body.
+  function teamAuth(req, res, what) {
+    if (!adminEnabled) { res.status(503).json({ error: `${what} needs ADMIN_PASSWORD and SESSION_SECRET on the server.` }); return false; }
+    if (verify(cookies(req).fh_admin, sessionSecret)) return true;
     const ip = req.ip, f = loginFails.get(ip) || { n: 0, t: 0 };
-    if (!verify(cookies(req).fh_admin, sessionSecret)) {
-      if (f.n >= 5 && Date.now() - f.t < 5 * 60_000) return res.status(429).json({ error: 'Too many attempts — wait 5 minutes.' });
-      const given = crypto.createHash('sha256').update(String(req.body?.password || '')).digest();
-      const want = crypto.createHash('sha256').update(adminPassword).digest();
-      if (!crypto.timingSafeEqual(given, want)) { loginFails.set(ip, { n: f.n + 1, t: Date.now() }); return res.status(401).json({ error: 'Wrong admin password.' }); }
-      loginFails.delete(ip);
-    }
+    if (f.n >= 5 && Date.now() - f.t < 5 * 60_000) { res.status(429).json({ error: 'Too many attempts — wait 5 minutes.' }); return false; }
+    const given = crypto.createHash('sha256').update(String(req.body?.password || '')).digest();
+    const want = crypto.createHash('sha256').update(adminPassword).digest();
+    if (!crypto.timingSafeEqual(given, want)) { loginFails.set(ip, { n: f.n + 1, t: Date.now() }); res.status(401).json({ error: 'Wrong admin password.' }); return false; }
+    loginFails.delete(ip); return true;
+  }
+  // Every doctor's answers (current leaderboard round) as Excel. Contains mobile numbers, so admin password required.
+  app.post('/api/leaderboard/answers.xlsx', async (req, res) => {
+    if (!teamAuth(req, res, 'Downloading answers')) return;
+    const wb = await buildAnswersWorkbook(db, configs);
+    const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+    res.set({ 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': `attachment; filename="forteo-doctors-answers-${stamp}.xlsx"`, 'Cache-Control': 'no-store' });
+    await wb.xlsx.write(res); res.end();
+  });
+  app.post('/api/leaderboard/reset', (req, res) => {
+    if (!teamAuth(req, res, 'Reset')) return;
     const r = resetLeaderboard(db);
     console.log(`[leaderboard] reset → round ${r.round} at ${r.resetAt}`);
     res.json({ ok: true, ...r });
