@@ -61,6 +61,7 @@ export function createApp({ dbFile = process.env.DB_FILE || path.join(ROOT, 'dat
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '200kb' }));
+  app.use('/api/leaderboard/answers.xlsx', express.urlencoded({ extended: false, limit: '4kb' }));
   app.use((req, res, next) => {
     res.set({
       'X-Content-Type-Options': 'nosniff',
@@ -97,13 +98,38 @@ export function createApp({ dbFile = process.env.DB_FILE || path.join(ROOT, 'dat
     loginFails.delete(ip); return true;
   }
   // Every doctor's answers (current leaderboard round) as Excel. Contains mobile numbers, so admin password required.
+  // The leaderboard button posts a plain HTML form, so the browser downloads the file itself (no fetch/blob,
+  // which some kiosk browsers block). Errors for form posts come back as a small readable page.
   app.post('/api/leaderboard/answers.xlsx', async (req, res) => {
-    if (!teamAuth(req, res, 'Downloading answers')) return;
-    const wb = await buildAnswersWorkbook(db, configs);
-    const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
-    res.set({ 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'Content-Disposition': `attachment; filename="forteo-doctors-answers-${stamp}.xlsx"`, 'Cache-Control': 'no-store' });
-    await wb.xlsx.write(res); res.end();
+    const isForm = req.is('application/x-www-form-urlencoded');
+    const fail = (status, msg) => isForm
+      ? res.status(status).type('html').send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Download answers</title><body style="font:18px system-ui,sans-serif;padding:32px;color:#1b1f3b;background:#f9f7ea"><h1 style="color:#27338a">Could not download the answers</h1><p>${msg}</p><p><a href="/#leaderboard" style="color:#27338a">← Back to the leaderboard</a></p></body>`)
+      : res.status(status).json({ error: msg });
+    const json = res.json.bind(res);
+    if (isForm) res.json = (body) => fail(res.statusCode || 400, body?.error || 'Request refused.');
+    const ok = teamAuth(req, res, 'Downloading answers');
+    res.json = json; if (!ok) return;
+    try {
+      const wb = await buildAnswersWorkbook(db, configs);
+      const buf = await wb.xlsx.writeBuffer();
+      const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+      res.set({ 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'Content-Disposition': `attachment; filename="forteo-doctors-answers-${stamp}.xlsx"`, 'Cache-Control': 'no-store', 'Content-Length': buf.length });
+      res.end(Buffer.from(buf));
+    } catch (e) {
+      console.error('[answers.xlsx]', e);
+      fail(500, 'The server could not build the file. Please tell the Claude session the time this happened.');
+    }
+  });
+  // Same file for a signed-in admin (cookie from /admin), as a plain link.
+  app.get('/api/leaderboard/answers.xlsx', requireAdmin, async (req, res) => {
+    try {
+      const buf = await (await buildAnswersWorkbook(db, configs)).xlsx.writeBuffer();
+      const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+      res.set({ 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'Content-Disposition': `attachment; filename="forteo-doctors-answers-${stamp}.xlsx"`, 'Cache-Control': 'no-store' });
+      res.end(Buffer.from(buf));
+    } catch (e) { console.error('[answers.xlsx]', e); res.status(500).json({ error: 'could not build the file' }); }
   });
   app.post('/api/leaderboard/reset', (req, res) => {
     if (!teamAuth(req, res, 'Reset')) return;

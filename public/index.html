@@ -185,11 +185,11 @@
     </form>
   </div>
   <div id="answers-dlg" class="modal" hidden>
-    <form class="modal-card" id="answers-form" role="dialog" aria-modal="true" aria-labelledby="answers-title" novalidate>
+    <form class="modal-card" id="answers-form" role="dialog" aria-modal="true" aria-labelledby="answers-title" method="post" action="api/leaderboard/answers.xlsx" novalidate>
       <h2 id="answers-title">Download doctors’ answers</h2>
       <p>An Excel file with every doctor on the current leaderboard, by name and mobile number, showing what they answered on each question, whether it was correct, and how long it took. It contains contact details, so it needs the admin password.</p>
       <label for="answers-pass">Admin password</label>
-      <input id="answers-pass" type="password" autocomplete="current-password">
+      <input id="answers-pass" name="password" type="password" autocomplete="current-password">
       <p class="err" id="answers-err" role="alert"></p>
       <div class="row"><button type="button" class="btn-ghost" id="answers-cancel">Cancel</button><button type="submit" class="btn-primary" id="answers-go">Download Excel</button></div>
     </form>

@@ -373,16 +373,9 @@ function wireUi() {
   $('btn-answers').addEventListener('click', () => { $('answers-err').textContent = ''; $('answers-pass').value = ''; $('answers-dlg').hidden = false; $('answers-pass').focus(); });
   $('answers-cancel').addEventListener('click', closeAnswers);
   $('answers-dlg').addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAnswers(); });
-  $('answers-form').addEventListener('submit', async (e) => {
-    e.preventDefault(); const go = $('answers-go'); go.disabled = true; $('answers-err').textContent = ''; go.textContent = 'Preparing…';
-    try {
-      const res = await fetch('api/leaderboard/answers.xlsx', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: $('answers-pass').value }) });
-      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Download failed (${res.status}).`);
-      const blob = await res.blob(); const name = (res.headers.get('content-disposition') || '').match(/filename="([^"]+)"/)?.[1] || 'forteo-doctors-answers.xlsx';
-      const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 5000); closeAnswers(); toast('Answers downloaded as Excel.');
-    } catch (err) { $('answers-err').textContent = err.message || 'Download failed.'; }
-    finally { go.disabled = false; go.textContent = 'Download Excel'; }
+  $('answers-form').addEventListener('submit', () => {
+    // plain form post: the browser saves the file itself; a wrong password shows a short page with a Back link
+    setTimeout(() => { closeAnswers(); toast('Preparing the Excel file — check your downloads.'); }, 300);
   });
   $('reset-dlg').addEventListener('keydown', (e) => { if (e.key === 'Escape') closeReset(); });
   $('reset-form').addEventListener('submit', async (e) => {

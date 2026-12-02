@@ -189,3 +189,11 @@ test('Download answers: password-protected Excel of every doctor and what they a
   assert.equal(long.length, 6);
   assert.ok(wb.getWorksheet('Questions').rowCount >= 9);
 });
+
+test('Download answers via a plain form post (no fetch): file on the right password, readable page on a wrong one', async () => {
+  const form = (password) => fetch(`${base}/api/leaderboard/answers.xlsx`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ password }) });
+  const bad = await form('wrong'); assert.equal(bad.status, 401); assert.match(bad.headers.get('content-type'), /html/); assert.match(await bad.text(), /Wrong admin password/);
+  const ok = await form('test-pass-123'); assert.equal(ok.status, 200);
+  assert.match(ok.headers.get('content-disposition'), /attachment; filename="forteo-doctors-answers-/);
+  assert.ok((await ok.arrayBuffer()).byteLength > 2000);
+});
